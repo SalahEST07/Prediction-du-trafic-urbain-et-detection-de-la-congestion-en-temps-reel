@@ -1,0 +1,24 @@
+# Environnements / caches
+.venv/
+tools/
+.pip-cache/
+.tmp/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Donnees lourdes et artefacts d'execution
+data/raw/*.zip
+data/raw/*.gz
+data/stream_input/*.json
+data/stream_output/
+artifacts/models/
+artifacts/checkpoints/
+artifacts/warehouse/
+
+# Journaux
+logs/
+*.log

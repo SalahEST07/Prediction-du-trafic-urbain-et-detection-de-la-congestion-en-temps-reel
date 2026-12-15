@@ -1,0 +1,2 @@
+# Dependances de developpement (tests)
+pytest>=8.0

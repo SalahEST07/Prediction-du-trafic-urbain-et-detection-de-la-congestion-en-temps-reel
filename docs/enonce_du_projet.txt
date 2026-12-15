@@ -1,0 +1,60 @@
+
+===== PAGE 1 =====
+Dataset: UCI Machine Learning Repository, Metro Interstate Traffic Volume (ID 492) 
+Projet : Prédiction du trafic urbain et détection de la congestion en temps réel 
+ 
+1. Contexte du projet 
+La gestion du trafic constitue un enjeu majeur pour les villes, en raison de l’augmentation du nombre de 
+véhicules, de la densité urbaine et des déplacements quotidiens. Les embouteillages entraînent des 
+retards, une consommation supplémentaire de carburant et une dégradation de la qualité de l’air. Dans ce 
+contexte, l’exploitation des données de trafic et leur traitement en continu peuvent contribuer à mieux 
+comprendre l’évolution de la circulation et à anticiper les situations difficiles. 
+ 
+2. Problématique 
+Comment exploiter les données de trafic afin de prévoir l’évolution du volume de circulation et de détecter 
+les situations de congestion, tout en tenant compte de l’arrivée continue de nouvelles observations? Le 
+projet consiste à concevoir une solution d’analyse capable de traiter des données historiques et simulées 
+en temps réel afin de fournir des informations utiles à la surveillance du trafic urbain. 
+ 
+3. Objectifs 
+L’objectif principal est de développer une application de traitement et d’analyse de données de trafic 
+reposant sur PySpark. Elle devra permettre d’étudier les caractéristiques de la circulation, de proposer une 
+approche de prédiction du volume de trafic et de mettre en place un mécanisme de détection ou de 
+catégorisation des niveaux de congestion.  
+Le projet vise également, de manière optionnelle, à exploiter le traitement en continu (Structured 
+Streaming) pour analyser les nouvelles observations et à évaluer la qualité des résultats obtenus. 
+ 
+4. Description du jeu de données 
+Le jeu de données retenu est « Metro Interstate Traffic Volume », publié dans le dépôt UCI Machine Learning 
+Repository (identifiant 492). Il contient 48 204 observations horaires collectées entre octobre 2012 et 
+septembre 2018 sur l’autoroute I-94, dans la région de Minneapolis–Saint Paul, aux États-Unis. Chaque 
+observation fournit notamment la date et l’heure, le volume de trafic, la température, les précipitations, les 
+chutes de neige, la couverture nuageuse ainsi que des informations météorologiques et sur les jours fériés.  
+Le volume de trafic constitue une information centrale pour les objectifs de prédiction et d’analyse de la 
+congestion. 
+ 
+5. Travaux à réaliser 
+Les étudiants devront : 
+ prendre connaissance du jeu de données et comprendre ses principales caractéristiques ; 
+ effectuer une analyse exploratoire et préparer les données en justifiant les choix réalisés ; 
+ proposer et développer une approche permettant de prédire le volume de trafic ; 
+ proposer et développer une approche permettant d’identifier les niveaux ou les situations de 
+congestion ; 
+ mettre en œuvre un traitement en continu des observations afin d’analyser l’évolution du trafic au fil 
+de leur arrivée (optionnelle); 
+ évaluer les approches proposées, interpréter les résultats et discuter les limites ainsi que les 
+améliorations possibles. 
+===== PAGE 2 =====
+Dataset: UCI Machine Learning Repository, Metro Interstate Traffic Volume (ID 492) 
+6. Outils à utiliser 
+Le projet devra être réalisé avec PySpark, en exploitant Apache Spark Structured Streaming pour le 
+traitement des données en continu et Spark ML pour les tâches d’apprentissage automatique. Les 
+étudiants peuvent proposer les outils complémentaires qu’ils jugent nécessaires, à condition de justifier 
+leur choix. 
+ 
+Remise du travail 
+À la fin du projet, chaque groupe devra envoyer à l’adresse aichabjrad2@gmail.com le code source 
+complet et exécutable ainsi qu’un rapport détaillé présentant le problème traité, l’approche proposée, les 
+différentes étapes de réalisation, les choix effectués, les expérimentations menées et les résultats 
+d’évaluation. Le rapport devra également discuter les résultats obtenus, les limites de la solution et les 
+perspectives d’amélioration. 

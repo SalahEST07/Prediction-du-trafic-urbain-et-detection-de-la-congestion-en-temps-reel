@@ -1,0 +1,173 @@
+{
+  "generated_at": "2026-12-14T17:44:58",
+  "label_definition": {
+    "source": "traffic_volume",
+    "thresholds": {
+      "dense_threshold": 3377.0,
+      "congested_threshold": 5495.0,
+      "quantiles": [
+        0.5,
+        0.85
+      ]
+    },
+    "labels": {
+      "0": "Fluide",
+      "1": "Dense",
+      "2": "Congestionné"
+    }
+  },
+  "train_distribution": {
+    "Dense": 10362,
+    "Congestionné": 4477,
+    "Fluide": 14806
+  },
+  "split": {
+    "cutoff": "2017-07-01",
+    "train_rows": 29645,
+    "test_rows": 10930
+  },
+  "models": [
+    {
+      "name": "Régression logistique",
+      "accuracy": 0.8333943275388838,
+      "f1_macro": 0.8333592042229031,
+      "precision_weighted": 0.8413204530672213,
+      "recall_weighted": 0.8333943275388838,
+      "train_seconds": 3.4,
+      "confusion_matrix": {
+        "0": {
+          "0": 5009,
+          "1": 187,
+          "2": 53
+        },
+        "1": {
+          "0": 443,
+          "1": 2812,
+          "2": 771
+        },
+        "2": {
+          "0": 4,
+          "1": 363,
+          "2": 1288
+        }
+      },
+      "per_class": {
+        "support": {
+          "Fluide": 5249,
+          "Dense": 4026,
+          "Congestionné": 1655
+        },
+        "precision": {
+          "Fluide": 0.9181,
+          "Dense": 0.8364,
+          "Congestionné": 0.6098
+        },
+        "recall": {
+          "Fluide": 0.9543,
+          "Dense": 0.6985,
+          "Congestionné": 0.7782
+        },
+        "f1": {
+          "Fluide": 0.9358,
+          "Dense": 0.7612,
+          "Congestionné": 0.6838
+        }
+      }
+    },
+    {
+      "name": "Arbre de décision",
+      "accuracy": 0.9099725526075023,
+      "f1_macro": 0.9100371347055389,
+      "precision_weighted": 0.9110373251967077,
+      "recall_weighted": 0.9099725526075023,
+      "train_seconds": 1.51,
+      "confusion_matrix": {
+        "0": {
+          "0": 5004,
+          "1": 205,
+          "2": 40
+        },
+        "1": {
+          "0": 279,
+          "1": 3458,
+          "2": 289
+        },
+        "2": {
+          "0": 0,
+          "1": 171,
+          "2": 1484
+        }
+      },
+      "per_class": {
+        "support": {
+          "Fluide": 5249,
+          "Dense": 4026,
+          "Congestionné": 1655
+        },
+        "precision": {
+          "Fluide": 0.9472,
+          "Dense": 0.9019,
+          "Congestionné": 0.8185
+        },
+        "recall": {
+          "Fluide": 0.9533,
+          "Dense": 0.8589,
+          "Congestionné": 0.8967
+        },
+        "f1": {
+          "Fluide": 0.9502,
+          "Dense": 0.8799,
+          "Congestionné": 0.8558
+        }
+      }
+    },
+    {
+      "name": "Forêt aléatoire",
+      "accuracy": 0.9161939615736505,
+      "f1_macro": 0.9164209332788221,
+      "precision_weighted": 0.9187062459113405,
+      "recall_weighted": 0.9161939615736505,
+      "train_seconds": 5.83,
+      "confusion_matrix": {
+        "0": {
+          "0": 5016,
+          "1": 186,
+          "2": 47
+        },
+        "1": {
+          "0": 248,
+          "1": 3459,
+          "2": 319
+        },
+        "2": {
+          "0": 0,
+          "1": 116,
+          "2": 1539
+        }
+      },
+      "per_class": {
+        "support": {
+          "Fluide": 5249,
+          "Dense": 4026,
+          "Congestionné": 1655
+        },
+        "precision": {
+          "Fluide": 0.9529,
+          "Dense": 0.9197,
+          "Congestionné": 0.8079
+        },
+        "recall": {
+          "Fluide": 0.9556,
+          "Dense": 0.8592,
+          "Congestionné": 0.9299
+        },
+        "f1": {
+          "Fluide": 0.9542,
+          "Dense": 0.8884,
+          "Congestionné": 0.8646
+        }
+      }
+    }
+  ],
+  "best_model": "Forêt aléatoire"
+}
