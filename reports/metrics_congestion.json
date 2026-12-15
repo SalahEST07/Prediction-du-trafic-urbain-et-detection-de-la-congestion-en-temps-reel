@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:44:58",
+  "generated_at": "2026-12-15T12:40:46",
   "label_definition": {
     "source": "traffic_volume",
     "thresholds": {
@@ -33,7 +33,7 @@
       "f1_macro": 0.8333592042229031,
       "precision_weighted": 0.8413204530672213,
       "recall_weighted": 0.8333943275388838,
-      "train_seconds": 3.4,
+      "train_seconds": 2.74,
       "confusion_matrix": {
         "0": {
           "0": 5009,
@@ -80,7 +80,7 @@
       "f1_macro": 0.9100371347055389,
       "precision_weighted": 0.9110373251967077,
       "recall_weighted": 0.9099725526075023,
-      "train_seconds": 1.51,
+      "train_seconds": 1.31,
       "confusion_matrix": {
         "0": {
           "0": 5004,
@@ -127,7 +127,7 @@
       "f1_macro": 0.9164209332788221,
       "precision_weighted": 0.9187062459113405,
       "recall_weighted": 0.9161939615736505,
-      "train_seconds": 5.83,
+      "train_seconds": 5.49,
       "confusion_matrix": {
         "0": {
           "0": 5016,

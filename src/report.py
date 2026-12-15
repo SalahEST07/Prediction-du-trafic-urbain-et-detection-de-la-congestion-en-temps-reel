@@ -12,7 +12,7 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 
-from . import config
+from . import accents, config
 from .utils import read_json
 
 REPORT_PATH = config.REPORTS_DIR / "RAPPORT.md"
@@ -25,10 +25,20 @@ def _fmt(value, digits: int = 1) -> str:
     if value is None:
         return "-"
     if isinstance(value, float):
-        return f"{value:,.{digits}f}".replace(",", " ")
+        return f"{value:,.{digits}f}".replace(",", " ").replace(".", ",")
     if isinstance(value, int):
         return f"{value:,}".replace(",", " ")
     return str(value)
+
+
+def _n(value: float, digits: int = 1) -> str:
+    """Nombre au format francais (espace insecable de milliers, virgule)."""
+    return f"{value:,.{digits}f}".replace(",", " ").replace(".", ",")
+
+
+def _signe(value: float, digits: int = 1) -> str:
+    """Nombre signe au format francais (+0,62 / -0,21)."""
+    return f"{value:+,.{digits}f}".replace(",", " ").replace(".", ",")
 
 
 def _table(headers: list[str], rows: list[list[str]], align: str | None = None) -> str:
@@ -113,7 +123,7 @@ ferie.
 | Horodatages distincts | {_fmt(quality['horodatages_distincts'], 0)} |
 | Doublons horaires | {_fmt(quality['doublons_horaires'], 0)} |
 | Periode | {quality['periode']['debut']} -> {quality['periode']['fin']} |
-| Couverture horaire | {quality['couverture_horaire_pct']} % ({_fmt(quality['heures_manquantes'], 0)} heures absentes) |
+| Couverture horaire | {_n(quality['couverture_horaire_pct'], 2)} % ({_fmt(quality['heures_manquantes'], 0)} heures absentes) |
 | Volume : min / mediane / max | {_fmt(volume['min'], 0)} / {_fmt(volume['quantiles']['q50'], 0)} / {_fmt(volume['max'], 0)} |
 | Volume moyen (ecart-type) | {_fmt(volume['moyenne'], 0)} ({_fmt(volume['ecart_type'], 0)}) |
 | Heures a volume nul | {_fmt(volume['zeros'], 0)} |
@@ -145,7 +155,7 @@ def _section_eda(eda: dict | None) -> str:
         return ""
     correlations = eda.get("correlations", {})
     ordered = sorted(correlations.items(), key=lambda kv: abs(kv[1]), reverse=True)
-    corr_rows = [[name, f"{value:+.3f}"] for name, value in ordered]
+    corr_rows = [[name, _signe(value, 3)] for name, value in ordered]
 
     hourly = eda.get("profil_horaire", [])
     weekdays = [r for r in hourly if r["is_weekend"] == 0.0]
@@ -223,7 +233,7 @@ temps reel.
 Les correlations lineaires restent globalement modestes au regard de la qualite
 des modeles obtenus : la relation entre l'heure de la journee et le volume est
 fortement non lineaire (deux pics, un creux nocturne). La variable la plus
-correlee est {_fmt(ordered[0][0]) if ordered else '-'} (r = {(ordered[0][1] if ordered else 0.0):+.2f}),
+correlee est {_fmt(ordered[0][0]) if ordered else '-'} (r = {_signe(ordered[0][1] if ordered else 0.0, 2)}),
 ce qui confirme le poids du calendrier ; la meteo joue un role secondaire mais
 reel. Cette non-linearite justifie l'usage de modeles a base d'arbres.
 """
@@ -239,7 +249,7 @@ Le nettoyage et la construction des variables sont centralises dans
 
 - `holiday` : `"None"` -> valeur nulle, puis indicateur binaire `is_holiday` ;
 - `temp` : conversion Kelvin -> Celsius ; 10 valeurs invalides (< 200 K)
-  remplacees par une valeur de repli (15 C) ;
+  remplacees par une valeur de repli (15\u00a0°C) ;
 - `rain_1h` : valeurs aberrantes plafonnees a 60 mm/h (maximum physique
   plausible, le jeu contient une valeur a 9 831 mm/h) ;
 - `clouds_all` : borne dans [0, 100] ;
@@ -279,7 +289,7 @@ def _section_volume(volume: dict | None) -> str:
             "Reference : moyenne du train",
             _fmt(volume["baseline_moyenne"]["rmse"]),
             _fmt(volume["baseline_moyenne"]["mae"]),
-            f"{volume['baseline_moyenne']['r2']:.3f}",
+            _n(volume['baseline_moyenne']['r2'], 3),
         ]
     ]
     for model in volume["models"]:
@@ -290,7 +300,7 @@ def _section_volume(volume: dict | None) -> str:
                 model["name"],
                 _fmt(model["rmse"]),
                 _fmt(model["mae"]),
-                f"{model['r2']:.3f}",
+                _n(model['r2'], 3),
             ]
         )
     history = volume.get("history_experiment")
@@ -300,7 +310,7 @@ def _section_volume(volume: dict | None) -> str:
                 "Gradient Boosting + historique",
                 _fmt(history["rmse"]),
                 _fmt(history["mae"]),
-                f"{history['r2']:.3f}",
+                _n(history['r2'], 3),
             ]
         )
 
@@ -315,7 +325,7 @@ def _section_volume(volume: dict | None) -> str:
                     segment.replace("_", " "),
                     _fmt(metrics["rmse"]),
                     _fmt(metrics["mae"]),
-                    f"{metrics['r2']:.3f}",
+                    _n(metrics['r2'], 3),
                 ]
             )
 
@@ -336,7 +346,7 @@ def _section_volume(volume: dict | None) -> str:
         history_text = f"""
 **Apport de l'historique.** En ajoutant les retards (1 h, 24 h, 168 h) et la
 moyenne glissante 24 h, le RMSE passe de {_fmt(best['rmse'])} a
-{_fmt(history['rmse'])} vehicules/heure, soit un gain de **{gain_hist:.1f} %**.
+{_fmt(history['rmse'])} vehicules/heure, soit un gain de **{_n(gain_hist)} %**.
 Cette variante n'est pas retenue pour le temps reel : elle suppose de connaitre
 les volumes precedents, ce qui n'est pas garanti lorsqu'une nouvelle observation
 arrive (trou de mesure, redemarrage du flux).
@@ -349,18 +359,18 @@ arrive (trou de mesure, redemarrage du flux).
 test sur les suivantes ({_fmt(volume['split']['test_rows'], 0)} lignes).
 Trois algorithmes sont compares a features identiques (calendrier + meteo).
 
-{_table(['Modele', 'RMSE', 'MAE', 'R2'], rows)}
+{_table(['Modele', 'RMSE', 'MAE', 'R²'], rows)}
 
-Le meilleur modele reduit l'erreur quadratique moyenne de **{gain:.1f} %** par
-rapport a la reference naive et explique **{best_r2 * 100:.1f} %** de la
+Le meilleur modele reduit l'erreur quadratique moyenne de **{_n(gain)} %** par
+rapport a la reference naive et explique **{_n(best_r2 * 100)} %** de la
 variance du volume sur la periode de test, avec une erreur moyenne de
-{best_mae} vehicules par heure. La qualite n'est pas uniforme : le R2 local tombe
-a {rush_r2:.2f} aux heures de pointe, ou la variabilite non observee (incidents,
-travaux, evenements) pese le plus, contre {offpeak_r2:.2f} en heures creuses.
+{best_mae} vehicules par heure. La qualite n'est pas uniforme : le R² local tombe
+a {_n(rush_r2, 2)} aux heures de pointe, ou la variabilite non observee (incidents,
+travaux, evenements) pese le plus, contre {_n(offpeak_r2, 2)} en heures creuses.
 
 **Analyse d'erreurs du meilleur modele ({volume['best_model']}).**
 
-{_table(['Segment', 'RMSE', 'MAE', 'R2'], segment_rows)}
+{_table(['Segment', 'RMSE', 'MAE', 'R²'], segment_rows)}
 
 Les erreurs sont logiquement plus fortes aux heures de pointe et en meteo
 degradee, lorsque le volume varie le plus vite.
@@ -393,10 +403,10 @@ def _section_congestion(congestion: dict | None) -> str:
         rows.append(
             [
                 model["name"],
-                f"{model['accuracy']:.3f}",
-                f"{model['f1_macro']:.3f}",
-                f"{model['precision_weighted']:.3f}",
-                f"{model['recall_weighted']:.3f}",
+                _n(model['accuracy'], 3),
+                _n(model['f1_macro'], 3),
+                _n(model['precision_weighted'], 3),
+                _n(model['recall_weighted'], 3),
             ]
         )
 
@@ -423,9 +433,9 @@ def _section_congestion(congestion: dict | None) -> str:
                 [
                     name,
                     _fmt(per_class["support"].get(name, 0), 0),
-                    f"{per_class['precision'].get(name, 0):.3f}",
-                    f"{per_class['recall'].get(name, 0):.3f}",
-                    f"{per_class['f1'].get(name, 0):.3f}",
+                    _n(per_class['precision'].get(name, 0), 3),
+                    _n(per_class['recall'].get(name, 0), 3),
+                    _n(per_class['f1'].get(name, 0), 3),
                 ]
                 for name in config.CONGESTION_ORDER
             ],
@@ -439,8 +449,8 @@ observe, avec deux seuils appris sur le train (quantiles 50 % et 85 %) :
 | Niveau | Regle | Interpretation |
 |:--|:--|:--|
 | Fluide | volume < {_fmt(thresholds['dense_threshold'], 0)} | circulation libre |
-| Dense | {_fmt(thresholds['dense_threshold'], 0)} <= volume < {_fmt(thresholds['congested_threshold'], 0)} | trafic charge |
-| Congestionne | volume >= {_fmt(thresholds['congested_threshold'], 0)} | saturation |
+| Dense | {_fmt(thresholds['dense_threshold'], 0)} ≤ volume < {_fmt(thresholds['congested_threshold'], 0)} | trafic charge |
+| Congestionne | volume ≥ {_fmt(thresholds['congested_threshold'], 0)} | saturation |
 
 Cette definition fondee sur les quantiles s'adapte a la distribution du jeu et
 reste interpretable par un gestionnaire de trafic. Le desequilibre est modere
@@ -470,23 +480,61 @@ travaux). Les confusions se concentrent logiquement entre niveaux voisins
 """
 
 
+def _boite(titre: str, lignes: list[str]) -> list[str]:
+    """Dessine une boite ASCII de largeur fixe (alignement garanti)."""
+    contenu = max(len(titre), *(len(ligne) for ligne in lignes))
+    largeur = contenu + 4
+    bord = "+" + "-" * (largeur - 2) + "+"
+    return [
+        bord,
+        "| " + titre.center(contenu) + " |",
+        bord,
+        *("| " + ligne.ljust(contenu) + " |" for ligne in lignes),
+        bord,
+    ]
+
+
+def _schema_streaming() -> str:
+    """Schema d'architecture du flux, aligne par calcul des largeurs."""
+    source = _boite("CSV historique", ["data/traffic.csv", "48 204 lignes", "2012-2018"])
+    simu = _boite("Simulateur", ["1 lot / 2 s", "60 obs. / lot", "ecriture atomique"])
+    spark = _boite(
+        "Structured Streaming",
+        [
+            "readStream (schema explicite)",
+            "features (identiques au batch)",
+            "modele volume -> volume_prevu",
+            "seuils -> congestion + alerte",
+            "fenetres 1 h (pas 15 min)",
+        ],
+    )
+
+    hauteur = max(len(source), len(simu), len(spark))
+    for boite in (source, simu, spark):
+        boite.extend([" " * len(boite[0])] * (hauteur - len(boite)))
+
+    fleche = "  -->  "
+    vide = " " * len(fleche)
+    millieu = hauteur // 2
+    lignes = [
+        f"{g}{fleche if index == millieu else vide}{m}{fleche if index == millieu else vide}{d}".rstrip()
+        for index, (g, m, d) in enumerate(zip(source, simu, spark))
+    ]
+
+    retrait = " " * (len(source[0]) + len(fleche) + len(simu[0]) + len(fleche))
+    lignes.append(retrait + "|")
+    lignes.append(retrait + "+-> console : detail + synthese")
+    lignes.append(retrait + "+-> Parquet : alertes (optionnel)")
+    return "\n".join(lignes)
+
+
 def _section_streaming() -> str:
-    return """## 7. Traitement en continu (Structured Streaming)
+    return f"""## 7. Traitement en continu (Structured Streaming)
 
 ### 7.1 Architecture
 
 ```
- CSV historique                Simulateur                    Spark Structured Streaming
-+------------------+     +----------------------+     +--------------------------------------+
-| 48 204 lignes    | --> | rejeu en lots JSON   | --> | lecture du repertoire (file source)  |
-| UCI #492         |     | 1 fichier / 2 s      |     | -> features (meme code que le batch) |
-+------------------+     +----------------------+     | -> modele volume (PipelineModel)     |
-                                                       | -> niveau de congestion + alerte     |
-                                                       | -> agregats par fenetre glissante    |
-                                                       +------------------+-------------------+
-                                                                          |
-                                                          console (detail + synthese)
-                                                          Parquet optionnel (alertes)
+{_schema_streaming()}
 ```
 
 Le simulateur (`src/streaming/simulate_stream.py`) rejoue les observations
@@ -525,11 +573,11 @@ python -m src.streaming.streaming_job --simulate --duration 180
 consomme 30 lots (1 800 observations), avec un declencheur de 8 s. Les sorties
 console ont affiche, pour chaque observation, le volume mesure, le volume prevu,
 le niveau observe et le niveau predit ; 170 alertes "Congestionne" ont ete
-ecrites en Parquet. Exemple de ligne produite :
+ecrites en Parquet. Exemple de ligne produite (volume prevu arrondi) :
 
 ```
-|event_time         |hour|traffic_volume|volume_prevu     |congestion_observe|congestion_prevu|alerte|
-|2018-01-03 07:00:00|7   |6017.0        |5731.562208123305|Congestionne      |Congestionne    |1     |
+|event_time         |hour|traffic_volume|volume_prevu|congestion_observe|congestion_prevu|alerte|
+|2018-01-03 07:00:00|7   |6017.0        |5731.6      |Congestionne      |Congestionne    |1     |
 ```
 
 ### 7.3 Points techniques
@@ -700,7 +748,9 @@ def generate_report(output: Path | None = None) -> Path:
 
     path = Path(output or REPORT_PATH)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(parts), encoding="utf-8")
+    # Les sources restent en ASCII (console cp1252) ; le livrable publie est
+    # accentue par un lexique ferme, sans jamais toucher aux blocs de code.
+    path.write_text(accents.accentuer("\n".join(parts)), encoding="utf-8")
     return path
 
 

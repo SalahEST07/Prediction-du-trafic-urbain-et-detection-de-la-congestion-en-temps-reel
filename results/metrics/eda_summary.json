@@ -1,0 +1,487 @@
+{
+  "generated_at": "2026-12-15T12:39:08",
+  "qualite": {
+    "lignes_brutes": 48204,
+    "horodatages_distincts": 40575,
+    "doublons_horaires": 7629,
+    "valeurs_manquantes": {
+      "temp": 0,
+      "rain_1h": 0,
+      "snow_1h": 0,
+      "clouds_all": 0,
+      "weather_main": 0,
+      "weather_description": 0,
+      "date_time": 0,
+      "traffic_volume": 0
+    },
+    "holiday_manquant_egal_non_ferie": 0,
+    "periode": {
+      "debut": "2012-10-02 09:00:00",
+      "fin": "2018-09-30 23:00:00"
+    },
+    "couverture_horaire_pct": 77.21,
+    "heures_manquantes": 11976,
+    "volume": {
+      "min": 0,
+      "max": 7280,
+      "moyenne": 3259.82,
+      "ecart_type": 1986.86,
+      "zeros": 2,
+      "quantiles": {
+        "q0": 0.0,
+        "q25": 1192.0,
+        "q50": 3379.0,
+        "q75": 4933.0,
+        "q85": 5478.0,
+        "q90": 5819.0,
+        "q95": 6196.0,
+        "q99": 6700.0,
+        "q100": 7280.0
+      }
+    },
+    "anomalies": {
+      "temperatures_kelvin_invalides": 10,
+      "pluies_superieures_au_seuil": 1
+    }
+  },
+  "lignes_apres_nettoyage": 40575,
+  "seuils_congestion": {
+    "dense_threshold": 3377.0,
+    "congested_threshold": 5495.0,
+    "quantiles": [
+      0.5,
+      0.85
+    ]
+  },
+  "repartition_congestion": {
+    "Dense": 14388,
+    "Fluide": 20055,
+    "Congestionné": 6132
+  },
+  "profil_horaire": [
+    {
+      "hour": 0,
+      "is_weekend": 0.0,
+      "volume_moyen": 655.2155591572123,
+      "observations": 1234
+    },
+    {
+      "hour": 0,
+      "is_weekend": 1.0,
+      "volume_moyen": 1323.4110429447853,
+      "observations": 489
+    },
+    {
+      "hour": 1,
+      "is_weekend": 1.0,
+      "volume_moyen": 817.8004032258065,
+      "observations": 496
+    },
+    {
+      "hour": 1,
+      "is_weekend": 0.0,
+      "volume_moyen": 400.1861614497529,
+      "observations": 1214
+    },
+    {
+      "hour": 2,
+      "is_weekend": 1.0,
+      "volume_moyen": 620.3131524008351,
+      "observations": 479
+    },
+    {
+      "hour": 2,
+      "is_weekend": 0.0,
+      "volume_moyen": 303.0993431855501,
+      "observations": 1218
+    },
+    {
+      "hour": 3,
+      "is_weekend": 1.0,
+      "volume_moyen": 399.4385593220339,
+      "observations": 472
+    },
+    {
+      "hour": 3,
+      "is_weekend": 0.0,
+      "volume_moyen": 362.86800334168754,
+      "observations": 1197
+    },
+    {
+      "hour": 4,
+      "is_weekend": 0.0,
+      "volume_moyen": 830.1070840197693,
+      "observations": 1214
+    },
+    {
+      "hour": 4,
+      "is_weekend": 1.0,
+      "volume_moyen": 381.5828220858896,
+      "observations": 489
+    },
+    {
+      "hour": 5,
+      "is_weekend": 0.0,
+      "volume_moyen": 2699.2548036758562,
+      "observations": 1197
+    },
+    {
+      "hour": 5,
+      "is_weekend": 1.0,
+      "volume_moyen": 642.7684426229508,
+      "observations": 488
+    },
+    {
+      "hour": 6,
+      "is_weekend": 0.0,
+      "volume_moyen": 5375.273779983458,
+      "observations": 1209
+    },
+    {
+      "hour": 6,
+      "is_weekend": 1.0,
+      "volume_moyen": 1103.097046413502,
+      "observations": 474
+    },
+    {
+      "hour": 7,
+      "is_weekend": 0.0,
+      "volume_moyen": 6061.162457912458,
+      "observations": 1188
+    },
+    {
+      "hour": 7,
+      "is_weekend": 1.0,
+      "volume_moyen": 1600.2004132231405,
+      "observations": 484
+    },
+    {
+      "hour": 8,
+      "is_weekend": 0.0,
+      "volume_moyen": 5508.896580483736,
+      "observations": 1199
+    },
+    {
+      "hour": 8,
+      "is_weekend": 1.0,
+      "volume_moyen": 2353.9244897959184,
+      "observations": 490
+    },
+    {
+      "hour": 9,
+      "is_weekend": 1.0,
+      "volume_moyen": 3132.91684434968,
+      "observations": 469
+    },
+    {
+      "hour": 9,
+      "is_weekend": 0.0,
+      "volume_moyen": 4900.60170940171,
+      "observations": 1170
+    },
+    {
+      "hour": 10,
+      "is_weekend": 1.0,
+      "volume_moyen": 3718.3905930470346,
+      "observations": 489
+    },
+    {
+      "hour": 10,
+      "is_weekend": 0.0,
+      "volume_moyen": 4400.511513157895,
+      "observations": 1216
+    },
+    {
+      "hour": 11,
+      "is_weekend": 0.0,
+      "volume_moyen": 4663.44472361809,
+      "observations": 1194
+    },
+    {
+      "hour": 11,
+      "is_weekend": 1.0,
+      "volume_moyen": 4081.983086680761,
+      "observations": 473
+    },
+    {
+      "hour": 12,
+      "is_weekend": 0.0,
+      "volume_moyen": 4873.933774834437,
+      "observations": 1208
+    },
+    {
+      "hour": 12,
+      "is_weekend": 1.0,
+      "volume_moyen": 4402.638429752066,
+      "observations": 484
+    },
+    {
+      "hour": 13,
+      "is_weekend": 0.0,
+      "volume_moyen": 4879.508445945946,
+      "observations": 1184
+    },
+    {
+      "hour": 13,
+      "is_weekend": 1.0,
+      "volume_moyen": 4407.61145194274,
+      "observations": 489
+    },
+    {
+      "hour": 14,
+      "is_weekend": 1.0,
+      "volume_moyen": 4392.836776859504,
+      "observations": 484
+    },
+    {
+      "hour": 14,
+      "is_weekend": 0.0,
+      "volume_moyen": 5182.139323990107,
+      "observations": 1213
+    },
+    {
+      "hour": 15,
+      "is_weekend": 0.0,
+      "volume_moyen": 5629.210084033613,
+      "observations": 1190
+    },
+    {
+      "hour": 15,
+      "is_weekend": 1.0,
+      "volume_moyen": 4372.389006342495,
+      "observations": 473
+    },
+    {
+      "hour": 16,
+      "is_weekend": 1.0,
+      "volume_moyen": 4375.213552361396,
+      "observations": 487
+    },
+    {
+      "hour": 16,
+      "is_weekend": 0.0,
+      "volume_moyen": 6240.881967213115,
+      "observations": 1220
+    },
+    {
+      "hour": 17,
+      "is_weekend": 1.0,
+      "volume_moyen": 4186.441666666667,
+      "observations": 480
+    },
+    {
+      "hour": 17,
+      "is_weekend": 0.0,
+      "volume_moyen": 5822.8800675675675,
+      "observations": 1184
+    },
+    {
+      "hour": 18,
+      "is_weekend": 0.0,
+      "volume_moyen": 4485.019055509528,
+      "observations": 1207
+    },
+    {
+      "hour": 18,
+      "is_weekend": 1.0,
+      "volume_moyen": 3852.757894736842,
+      "observations": 475
+    },
+    {
+      "hour": 19,
+      "is_weekend": 1.0,
+      "volume_moyen": 3257.61974789916,
+      "observations": 476
+    },
+    {
+      "hour": 19,
+      "is_weekend": 0.0,
+      "volume_moyen": 3332.0811930405966,
+      "observations": 1207
+    },
+    {
+      "hour": 20,
+      "is_weekend": 1.0,
+      "volume_moyen": 2850.7798353909466,
+      "observations": 486
+    },
+    {
+      "hour": 20,
+      "is_weekend": 0.0,
+      "volume_moyen": 2877.2240392477515,
+      "observations": 1223
+    },
+    {
+      "hour": 21,
+      "is_weekend": 1.0,
+      "volume_moyen": 2693.259336099585,
+      "observations": 482
+    },
+    {
+      "hour": 21,
+      "is_weekend": 0.0,
+      "volume_moyen": 2701.7675941080197,
+      "observations": 1222
+    },
+    {
+      "hour": 22,
+      "is_weekend": 0.0,
+      "volume_moyen": 2149.272430668842,
+      "observations": 1226
+    },
+    {
+      "hour": 22,
+      "is_weekend": 1.0,
+      "volume_moyen": 2411.294117647059,
+      "observations": 493
+    },
+    {
+      "hour": 23,
+      "is_weekend": 1.0,
+      "volume_moyen": 1707.8666666666666,
+      "observations": 495
+    },
+    {
+      "hour": 23,
+      "is_weekend": 0.0,
+      "volume_moyen": 1404.3710843373494,
+      "observations": 1245
+    }
+  ],
+  "saisonnalite": [
+    {
+      "month": 1,
+      "volume_moyen": 3060.2242703533025
+    },
+    {
+      "month": 2,
+      "volume_moyen": 3230.793492268041
+    },
+    {
+      "month": 3,
+      "volume_moyen": 3382.4633627242324
+    },
+    {
+      "month": 4,
+      "volume_moyen": 3373.742464149839
+    },
+    {
+      "month": 5,
+      "volume_moyen": 3378.407150776053
+    },
+    {
+      "month": 6,
+      "volume_moyen": 3421.882082695253
+    },
+    {
+      "month": 7,
+      "volume_moyen": 3237.695093457944
+    },
+    {
+      "month": 8,
+      "volume_moyen": 3430.323886639676
+    },
+    {
+      "month": 9,
+      "volume_moyen": 3318.8492726709997
+    },
+    {
+      "month": 10,
+      "volume_moyen": 3388.0372233400403
+    },
+    {
+      "month": 11,
+      "volume_moyen": 3215.941005802708
+    },
+    {
+      "month": 12,
+      "volume_moyen": 3040.194486065328
+    }
+  ],
+  "meteo": [
+    {
+      "weather_main": "Clouds",
+      "volume_moyen": 3616.7035714285716,
+      "ecart_type": 1906.6112898846122,
+      "observations": 15120
+    },
+    {
+      "weather_main": "Clear",
+      "volume_moyen": 3055.7351731358913,
+      "ecart_type": 1987.331363383298,
+      "observations": 13371
+    },
+    {
+      "weather_main": "Mist",
+      "volume_moyen": 2829.6578378378376,
+      "ecart_type": 2091.8890735098466,
+      "observations": 3700
+    },
+    {
+      "weather_main": "Rain",
+      "volume_moyen": 3381.274432379072,
+      "ecart_type": 1954.9900815437986,
+      "observations": 3039
+    },
+    {
+      "weather_main": "Drizzle",
+      "volume_moyen": 3286.561941964286,
+      "ecart_type": 2000.087962767542,
+      "observations": 1792
+    },
+    {
+      "weather_main": "Snow",
+      "volume_moyen": 3175.6426282051284,
+      "ecart_type": 1933.2836119275667,
+      "observations": 1248
+    },
+    {
+      "weather_main": "Haze",
+      "volume_moyen": 3557.7239669421488,
+      "ecart_type": 1828.9438051381323,
+      "observations": 1210
+    },
+    {
+      "weather_main": "Fog",
+      "volume_moyen": 2689.6873536299768,
+      "ecart_type": 2144.6135288640917,
+      "observations": 854
+    },
+    {
+      "weather_main": "Thunderstorm",
+      "volume_moyen": 3218.7268907563025,
+      "ecart_type": 1947.2115205306634,
+      "observations": 238
+    },
+    {
+      "weather_main": "Smoke",
+      "volume_moyen": 4443.0,
+      "ecart_type": 7.0710678118654755,
+      "observations": 2
+    },
+    {
+      "weather_main": "Squall",
+      "volume_moyen": 420.0,
+      "ecart_type": NaN,
+      "observations": 1
+    }
+  ],
+  "correlations": {
+    "temp_c": 0.1391,
+    "rain_1h": -0.0105,
+    "snow_1h": -0.0021,
+    "clouds_all": 0.0783,
+    "hour": 0.3552,
+    "is_weekend": -0.2125,
+    "is_rush_hour": 0.6195,
+    "is_holiday": -0.0442
+  },
+  "figures": {
+    "distribution": "G:\\big data\\reports\\figures\\01_distribution_volume.png",
+    "profil_horaire": "G:\\big data\\reports\\figures\\02_profil_horaire.png",
+    "saisonnalite": "G:\\big data\\reports\\figures\\03_saisonnalite.png",
+    "meteo": "G:\\big data\\reports\\figures\\04_meteo.png",
+    "evolution": "G:\\big data\\reports\\figures\\05_evolution_temporelle.png",
+    "correlations": "G:\\big data\\reports\\figures\\06_correlations.png"
+  }
+}

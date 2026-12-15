@@ -6,7 +6,11 @@ prédiction du volume horaire, détection du niveau de congestion et suivi en
 temps réel avec **Spark Structured Streaming**.
 
 Le rapport détaillé (méthodologie, figures, analyse d'erreurs, limites) est
-généré automatiquement dans [`reports/RAPPORT.md`](reports/RAPPORT.md).
+généré automatiquement dans [`reports/RAPPORT.md`](reports/RAPPORT.md) puis mis
+en page dans [`report.pdf`](report.pdf) (13 pages, sommaire et figures). Une
+présentation de soutenance de 18 diapositives est également fournie
+(`reports/PRESENTATION.pptx`), ainsi que cinq carnets Jupyter exécutés dans
+`notebooks/`.
 
 ---
 
@@ -79,6 +83,13 @@ confusions se font avec *Dense* ; *Dense* a le rappel le plus faible (0,86).
 
 ```
 .
+├── notebooks/                    # 5 carnets Jupyter exécutés (01 → 05)
+├── data/traffic.csv              # jeu de données livré (copie du CSV UCI)
+├── models/                       # PipelineModel livrés (volume + congestion)
+├── results/
+│   ├── visualizations/           # 6 figures PNG
+│   └── metrics/                  # métriques JSON (mêmes valeurs que le rapport)
+├── report.pdf                    # rapport mis en page (13 pages)
 ├── src/
 │   ├── config.py                 # chemins, schéma, features, session Spark
 │   ├── utils.py                  # logs, chronomètre, lecture/écriture JSON
@@ -92,15 +103,22 @@ confusions se font avec *Dense* ; *Dense* a le rappel le plus faible (0,86).
 │   ├── streaming/
 │   │   ├── simulate_stream.py    # rejoue 2018 en NDJSON par lots
 │   │   └── streaming_job.py      # prédiction + fenêtres + alertes
+│   ├── accents.py                # accentuation du rapport publié
 │   ├── batch_job.py              # orchestration complète
 │   ├── report.py                 # génère reports/RAPPORT.md
 │   └── slides.py                 # génère reports/PRESENTATION.pptx
-├── scripts/                      # setup / batch / streaming / tests (PowerShell)
-├── tests/test_features.py        # tests unitaires des transformations
-├── data/                         # brut, flux simulé, sorties
-├── artifacts/models/             # PipelineModel Spark sérialisés
-└── reports/                      # rapport, métriques JSON, figures
+├── scripts/                      # setup / batch / streaming / carnets / PDF / tests
+├── tests/                        # tests unitaires (features, accentuation)
+├── data/                         # répertoires générés (raw, processed, flux)
+├── artifacts/models/             # PipelineModel produits par le pipeline
+└── reports/                      # rapport Markdown/Word, métriques, figures, deck
 ```
+
+Les carnets suivent le déroulé du projet : `01_data_understanding`,
+`02_data_preprocessing_EDA`, `03_traffic_prediction`,
+`04_congestion_detection`, `05_structured_streaming`. Ils importent les mêmes
+modules que le pipeline (`src/features.py`, `src/models/common.py`, job de
+streaming) : le code montré est celui qui produit les résultats.
 
 Le **même code de features** (`src/features.py`) est utilisé à l'entraînement et
 en streaming : c'est la garantie qu'il n'y a pas de décalage entre les deux
@@ -119,7 +137,8 @@ Le script :
 
 1. crée un environnement virtuel **hors du dossier du projet**, dans
    `G:\trafic-venv` (chemin sans espace, voir §7) ;
-2. installe PySpark 4.3, pandas, numpy, matplotlib, pyarrow, python-pptx, pytest ;
+2. installe PySpark 4.3, pandas, numpy, matplotlib, pyarrow, python-pptx,
+   python-docx, nbformat/nbconvert/ipykernel, pytest ;
 3. télécharge un **JDK 21 portable** dans `tools/jdk-21` (Spark 4 refuse Java 24+) ;
 4. télécharge `winutils.exe` et `hadoop.dll` dans `tools/hadoop/bin`
    (nécessaires aux écritures Spark sous Windows) ;
@@ -146,21 +165,36 @@ powershell -ExecutionPolicy Bypass -File scripts/run_tests.ps1
 
 # Présentation PowerPoint (18 diapositives), à partir des mêmes métriques
 python -m src.slides
+
+# Carnets Jupyter : régénération puis exécution avec sorties enregistrées
+python scripts/build_notebooks.py
+powershell -ExecutionPolicy Bypass -File scripts/run_notebooks.ps1
+
+# Rapport PDF (Markdown -> DOCX mis en page -> PDF via Word)
+python -m src.report
+python scripts/build_report_pdf.py
 ```
 
 Sorties produites :
 
 | Fichier | Contenu |
 | :--- | :--- |
-| `reports/RAPPORT.md` | rapport complet en français |
+| `report.pdf` | rapport mis en page (13 pages, sommaire automatique) |
+| `reports/RAPPORT.md` | source du rapport complet en français |
+| `reports/RAPPORT.docx` | version Word du rapport |
 | `reports/PRESENTATION.pptx` | présentation de soutenance (18 diapositives) |
-| `reports/figures/*.png` | 6 figures d'analyse exploratoire |
+| `notebooks/*.ipynb` | 5 carnets exécutés (analyse → streaming) |
+| `models/volume_pipeline` | `PipelineModel` Gradient Boosting livré |
+| `models/congestion_pipeline` | `PipelineModel` Forêt aléatoire livré |
+| `results/visualizations/*.png` | 6 figures d'analyse exploratoire |
+| `results/metrics/*.json` | métriques de référence (régression, congestion) |
+| `reports/figures/*.png` | mêmes figures, référencées par le rapport |
 | `reports/metrics_regression.json` | métriques des modèles de volume |
 | `reports/metrics_congestion.json` | métriques + matrices de confusion |
 | `reports/congestion_thresholds.json` | seuils appris |
 | `reports/predictions_volume.csv` | échantillon de prédictions vs réalité |
-| `artifacts/models/volume_pipeline` | `PipelineModel` Gradient Boosting |
-| `artifacts/models/congestion_pipeline` | `PipelineModel` Forêt aléatoire |
+| `artifacts/models/volume_pipeline` | modèle réentraîné par le pipeline batch |
+| `artifacts/models/congestion_pipeline` | classifieur réentraîné par le pipeline |
 
 ## 7. Choix techniques
 
@@ -181,6 +215,10 @@ Sorties produites :
   lourdes restent dans Spark ; pandas et matplotlib ne servent qu'à produire les
   figures du rapport à partir de résultats déjà réduits, et PyArrow accélère les
   conversions Spark ↔ pandas et la lecture des alertes Parquet.
+- **Sources en ASCII, livrable accentué** : le code reste en ASCII pour la
+  console Windows (cp1252) ; `src/accents.py` accentue le rapport publié avec un
+  lexique fermé, en protégeant les blocs de code, les identifiants et les
+  chemins d'images.
 - **Tout sur le disque G:** (environnement virtuel, caches pip, temporaires
   Spark, artefacts) pour ne pas saturer le disque système.
 
@@ -253,3 +291,10 @@ Toutes les métriques du rapport proviennent des fichiers JSON de `reports/`
 (régénérés par `scripts/run_batch.ps1`). Les modèles sont sérialisés dans
 `artifacts/models/` et rechargés tels quels par le job de streaming, ce qui
 garantit que les résultats affichés sont bien ceux des modèles livrés.
+
+Les cinq carnets de `notebooks/` sont exécutés avec les sorties enregistrées :
+ils recalculent les mêmes seuils (3 377 et 5 495 véh./h), réentraînent les
+modèles et rejouent le flux avec `availableNow`, sans code différent du
+pipeline. Le rapport PDF est produit à partir du Markdown par
+`scripts/build_report_pdf.py` (mise en page Word puis export PDF), ce qui garde
+une seule source de vérité pour les chiffres.

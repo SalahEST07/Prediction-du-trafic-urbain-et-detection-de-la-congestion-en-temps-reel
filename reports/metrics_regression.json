@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:44:36",
+  "generated_at": "2026-12-15T12:40:28",
   "dataset": {
     "name": "Metro Interstate Traffic Volume (UCI #492)",
     "rows_after_cleaning": 40575,
@@ -47,7 +47,7 @@
       "rmse": 755.6076426442417,
       "mae": 579.1149136117972,
       "r2": 0.8540893523229429,
-      "train_seconds": 3.34,
+      "train_seconds": 3.09,
       "by_segment": {
         "heures_de_pointe": {
           "rmse": 1090.433593905111,
@@ -81,7 +81,7 @@
       "rmse": 495.47785017429067,
       "mae": 313.60524129619887,
       "r2": 0.9372602490461722,
-      "train_seconds": 3.63,
+      "train_seconds": 3.65,
       "by_segment": {
         "heures_de_pointe": {
           "rmse": 737.093850824832,
@@ -115,7 +115,7 @@
       "rmse": 459.775536230102,
       "mae": 273.5599802397253,
       "r2": 0.9459760891002169,
-      "train_seconds": 34.75,
+      "train_seconds": 35.98,
       "by_segment": {
         "heures_de_pointe": {
           "rmse": 669.7981834768713,
@@ -153,7 +153,7 @@
     "rmse": 285.77607860721673,
     "mae": 183.36453291614842,
     "r2": 0.9791288659972823,
-    "train_seconds": 20.71,
+    "train_seconds": 19.43,
     "by_segment": {
       "heures_de_pointe": {
         "rmse": 375.9837099952327,

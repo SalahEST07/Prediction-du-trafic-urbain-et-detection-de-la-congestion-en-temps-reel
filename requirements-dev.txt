@@ -1,2 +1,4 @@
-# Dependances de developpement (tests)
+# Dépendances de développement (tests et contrôle qualité)
 pytest>=8.0
+pyspellchecker>=0.8      # vérification orthographique du rapport (hors exécution)
+pymupdf>=1.24            # optionnel : nombre de pages / rendu du PDF
